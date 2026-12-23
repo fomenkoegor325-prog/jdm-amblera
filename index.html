@@ -1,257 +1,233 @@
 
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090909">
 <title>AMBLERA</title>
-
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#090909;color:#f5f5f5;
- font-family:Arial,sans-serif;
- padding-bottom:85px;
-}
-header{
- padding:22px 20px;
- display:flex;justify-content:space-between;
- align-items:center;border-bottom:1px solid #252525;
- position:sticky;top:0;background:#090909;z-index:5;
-}
-.logo{font-size:27px;font-weight:900;letter-spacing:5px}
+body{margin:0;background:#090909;color:#fff;font-family:Arial,sans-serif;padding-bottom:85px}
+header{padding:20px;border-bottom:1px solid #292929}
+.logo{font-size:29px;font-weight:900;letter-spacing:5px}
 .logo span{color:#e33131}
-.small{color:#777;font-size:10px;letter-spacing:2px}
-main{max-width:760px;margin:auto;padding:17px}
-.page{display:none;animation:show .3s ease}
+.sub{font-size:10px;color:#777;letter-spacing:3px;margin-top:5px}
+main{max-width:800px;margin:auto;padding:17px}
+.page{display:none}
 .page.active{display:block}
-@keyframes show{
- from{opacity:0;transform:translateY(8px)}
- to{opacity:1;transform:translateY(0)}
+h2{font-size:24px}
+p{color:#999;line-height:1.5}
+.search{
+ width:100%;padding:17px;background:#171717;
+ color:white;border:1px solid #444;border-radius:12px;
+ font-size:16px;outline:none
 }
-.hero{
- min-height:270px;border-radius:17px;
- padding:25px;display:flex;flex-direction:column;
- justify-content:end;overflow:hidden;
- background:linear-gradient(0deg,#080808 0%,#08080899 50%,transparent),
- url('https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=1000') center/cover;
- border:1px solid #292929;
-}
-.hero h1{font-size:35px;margin:0}
-.red{color:#e33131}
-.hero p{color:#ccc}
-h2{font-size:24px;margin-top:27px}
-p{color:#aaa;line-height:1.6}
-.card{
- background:#151515;border:1px solid #292929;
- border-radius:14px;padding:17px;margin:13px 0;
-}
-.card h3{margin-top:0}
-.grid{
- display:grid;grid-template-columns:1fr 1fr;gap:12px;
-}
-.tile{
- background:#151515;border:1px solid #292929;
- border-radius:13px;padding:17px;cursor:pointer;
-}
-.tile strong{display:block;margin-bottom:8px}
-.tile span{font-size:12px;color:#888}
+.search:focus{border-color:#e33131}
 button{
- border:0;border-radius:9px;padding:13px;
- background:#e33131;color:white;font-weight:bold;
- cursor:pointer;
+ padding:12px 15px;border:1px solid #333;
+ background:#191919;color:white;border-radius:9px;
+ font-weight:bold;cursor:pointer
 }
-input,select{
- width:100%;padding:15px;margin:8px 0;
- border:1px solid #393939;border-radius:9px;
- background:#171717;color:white;font-size:15px;
+button.active,.primary{background:#e33131;border-color:#e33131}
+.primary{width:100%;margin-top:12px;padding:15px}
+.tabs{display:flex;gap:8px;margin:15px 0;overflow:auto}
+.tabs button{white-space:nowrap}
+.upload{
+ display:block;text-align:center;padding:22px;
+ border:1px dashed #666;border-radius:13px;
+ background:#141414;margin:15px 0;cursor:pointer
 }
-.action{width:100%;margin-top:8px}
+.upload input{display:none}
+.grid{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px
+}
+.item{background:#171717;border:1px solid #292929;border-radius:12px;overflow:hidden}
+.item img,.item video{width:100%;height:145px;object-fit:cover;display:block;background:#222}
+.item-info{padding:10px}
+.item-name{font-size:13px;overflow-wrap:anywhere}
+.tags{font-size:11px;color:#e66;margin-top:6px}
+.item button{font-size:11px;margin-top:9px;padding:8px}
+.empty{text-align:center;padding:35px 12px;color:#777;border:1px dashed #333;border-radius:12px}
+.stats{color:#888;font-size:12px;margin:15px 0}
 nav{
  position:fixed;bottom:0;left:0;right:0;
- background:#101010;border-top:1px solid #292929;
+ background:#111;border-top:1px solid #292929;
  display:flex;justify-content:space-around;
- padding:10px 2px calc(10px + env(safe-area-inset-bottom));
- z-index:10;
+ padding:10px 0 calc(10px + env(safe-area-inset-bottom))
 }
-nav button{
- background:transparent;color:#888;
- padding:8px 5px;font-size:11px;
-}
-nav button.active{color:#ff4545}
+nav button{border:0;background:none;color:#888;font-size:11px;padding:8px}
 nav button span{display:block;font-size:19px;margin-bottom:4px}
-a{color:#ff5555;text-decoration:none;font-weight:bold}
-.result{overflow-wrap:anywhere}
-footer{text-align:center;color:#555;padding:30px;font-size:11px}
+nav button.active{color:#f44}
+.note{background:#191919;padding:13px;border-radius:10px;font-size:12px;color:#aaa}
 </style>
 </head>
-
 <body>
 
 <header>
- <div>
-  <div class="logo">AMB<span>L</span>ERA</div>
-  <div class="small">JAPANESE AUTOMOTIVE CULTURE</div>
- </div>
- <div class="red">●</div>
+ <div class="logo">AMB<span>L</span>ERA</div>
+ <div class="sub">SMART GALLERY SEARCH</div>
 </header>
 
 <main>
 
-<section class="page active" id="home">
- <div class="hero">
-  <div class="small">WELCOME TO AMBLERA</div>
-  <h1>DRIVE YOUR <span class="red">CULTURE.</span></h1>
-  <p>Мир автомобилей начинается здесь.</p>
- </div>
-
- <h2>Исследуй AMBLERA</h2>
- <div class="grid">
-  <div class="tile" onclick="go('search')">
-   <strong>🔎 Поиск авто</strong>
-   <span>Найди свою машину</span>
-  </div>
-  <div class="tile" onclick="go('ai')">
-   <strong>⚡ AI CAR INFO</strong>
-   <span>Информация об авто</span>
-  </div>
-  <div class="tile" onclick="go('gallery')">
-   <strong>📸 Галерея</strong>
-   <span>Автомобильные фото</span>
-  </div>
-  <div class="tile" onclick="go('video')">
-   <strong>▶ Видео</strong>
-   <span>Мир автомобильного видео</span>
-  </div>
- </div>
- <footer>AMBLERA © 2026</footer>
+<section id="home" class="page active">
+ <h2>Твоя галерея. Твой поиск.</h2>
+ <p>Находи автомобили среди собственных фотографий и видео.</p>
+ <div class="note">AMBLERA Gallery Search — главная функция приложения.</div>
+ <label class="upload">
+  <div style="font-size:32px">＋</div>
+  <b>Добавить фото и видео</b>
+  <p>Выбери материалы из галереи телефона</p>
+  <input type="file" id="files" accept="image/*,video/*" multiple>
+ </label>
+ <button class="primary" onclick="go('gallery')">ОТКРЫТЬ МОЮ ГАЛЕРЕЮ</button>
+ <h2>Быстрый поиск</h2>
+ <input class="search" id="homeSearch" placeholder="Например: Mark II">
+ <button class="primary" onclick="quickSearch()">НАЙТИ</button>
 </section>
 
-<section class="page" id="search">
- <h2>ПОИСК АВТО</h2>
- <p>Найди интересующий тебя автомобиль.</p>
- <input id="searchInput" placeholder="Toyota Chaser, Nissan Silvia...">
- <button class="action" onclick="searchCars()">НАЙТИ</button>
- <div class="result" id="searchResult"></div>
-</section>
-
-<section class="page" id="ai">
- <h2>AI CAR INFO</h2>
- <p>Информация и характеристики автомобилей.</p>
- <div class="card">
-  <div class="small">CAR DATABASE SEARCH</div>
-  <input id="aiInput" placeholder="Например: Toyota Mark II JZX100">
-  <button class="action" onclick="aiSearch()">ПОЛУЧИТЬ ИНФОРМАЦИЮ</button>
+<section id="gallery" class="page">
+ <h2>МОЯ ГАЛЕРЕЯ</h2>
+ <label class="upload">
+  ＋ Добавить фотографии и видео
+  <input type="file" id="files2" accept="image/*,video/*" multiple>
+ </label>
+ <input class="search" id="query" placeholder="Что ищем? Например: Toyota Mark II">
+ <div class="tabs">
+  <button class="active" data-filter="all">Всё</button>
+  <button data-filter="image">Фото</button>
+  <button data-filter="video">Видео</button>
  </div>
- <div id="aiResult" class="result"></div>
- <p class="small">Сейчас используется поиск внешних источников, а не подключённая нейросеть.</p>
-</section>
-
-<section class="page" id="gallery">
- <h2>ГАЛЕРЕЯ</h2>
- <p>Ищи фотографии автомобилей.</p>
- <input id="galleryInput" placeholder="Название автомобиля">
- <button class="action" onclick="gallerySearch()">ИСКАТЬ ФОТО</button>
- <div id="galleryResult" class="result"></div>
-</section>
-
-<section class="page" id="video">
- <h2>ВИДЕО</h2>
- <p>Автомобильные обзоры, сборки и JDM-культура.</p>
- <input id="videoInput" placeholder="Например: JDM Laurel C35">
- <button class="action" onclick="videoSearch()">ИСКАТЬ ВИДЕО</button>
- <div id="videoResult" class="result"></div>
-</section>
-
-<section class="page" id="settings">
- <h2>НАСТРОЙКИ</h2>
- <div class="card">
-  <h3>Язык</h3>
-  <select id="lang" onchange="setLanguage()">
-   <option value="ru">Русский</option>
-   <option value="en">English</option>
-  </select>
-  <p id="langStatus">Выбран русский язык.</p>
+ <div class="stats" id="stats">Материалы не добавлены</div>
+ <div class="grid" id="results"></div>
+ <div id="empty" class="empty">
+  Здесь пока пусто.<br><br>
+  Добавь фотографии и видео из телефона.
  </div>
- <div class="card">
-  <h3>О проекте</h3>
-  <p>AMBLERA — автомобильный проект, посвящённый JDM и автомобильной культуре.</p>
-  <p>Версия 2.0</p>
+</section>
+
+<section id="about" class="page">
+ <h2>О AMBLERA</h2>
+ <div class="note">
+  <b>SMART GALLERY SEARCH</b>
+  <p>Идея проекта — находить автомобили на фотографиях и видео в личной галерее.</p>
  </div>
+ <h3>Что предстоит подключить</h3>
+ <p>• Автоматическое распознавание автомобилей.</p>
+ <p>• Определение марки и модели.</p>
+ <p>• Анализ видеозаписей.</p>
+ <p>• AI-поиск по содержимому галереи.</p>
+ <p>Версия 3.0</p>
 </section>
 
 </main>
 
 <nav>
  <button class="active" data-page="home"><span>⌂</span>Главная</button>
- <button data-page="search"><span>⌕</span>Поиск</button>
- <button data-page="ai"><span>⚡</span>AI INFO</button>
- <button data-page="gallery"><span>▧</span>Фото</button>
- <button data-page="settings"><span>⚙</span>Ещё</button>
+ <button data-page="gallery"><span>▧</span>Галерея</button>
+ <button data-page="about"><span>⚙</span>О проекте</button>
 </nav>
 
 <script>
-function go(id){
- document.querySelectorAll('.page').forEach(p=>{
-  p.classList.remove('active');
- });
- document.getElementById(id).classList.add('active');
+const files=[];
+let filter='all';
 
+function go(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
  document.querySelectorAll('nav button').forEach(b=>{
   b.classList.toggle('active',b.dataset.page===id);
  });
- window.scrollTo({top:0,behavior:'smooth'});
+ if(id==='gallery') render();
+ window.scrollTo(0,0);
 }
 
 document.querySelectorAll('nav button').forEach(b=>{
- b.addEventListener('click',()=>go(b.dataset.page));
+ b.onclick=()=>go(b.dataset.page);
 });
 
-function safe(v){
- return v.replace(/[&<>"']/g,c=>({
+function addFiles(input){
+ for(const file of input.files){
+  if(!file.type.startsWith('image/')&&!file.type.startsWith('video/'))continue;
+  files.push({
+   file,
+   name:file.name,
+   type:file.type.startsWith('video/')?'video':'image',
+   tags:[],
+   url:URL.createObjectURL(file)
+  });
+ }
+ input.value='';
+ render();
+ go('gallery');
+}
+
+document.getElementById('files').onchange=e=>addFiles(e.target);
+document.getElementById('files2').onchange=e=>addFiles(e.target);
+
+document.querySelectorAll('[data-filter]').forEach(b=>{
+ b.onclick=()=>{
+  filter=b.dataset.filter;
+  document.querySelectorAll('[data-filter]').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+  render();
+ };
+});
+
+document.getElementById('query').oninput=render;
+
+function quickSearch(){
+ const value=document.getElementById('homeSearch').value;
+ document.getElementById('query').value=value;
+ go('gallery');
+ render();
+}
+
+function safe(s){
+ return s.replace(/[&<>"']/g,c=>({
  '&':'&amp;','<':'&lt;','>':'&gt;',
  '"':'&quot;',"'":'&#39;'
  })[c]);
 }
 
-function searchCars(){
- let v=document.getElementById('searchInput').value.trim();
- let r=document.getElementById('searchResult');
- if(!v){r.innerHTML='<p>Введи название автомобиля.</p>';return;}
- r.innerHTML='<div class="card"><h3>'+safe(v)+'</h3><a target="_blank" rel="noopener" href="https://www.google.com/search?q='+encodeURIComponent(v+' автомобиль характеристики')+'">Найти информацию ↗</a><p><a target="_blank" rel="noopener" href="https://www.google.com/search?tbm=isch&q='+encodeURIComponent(v)+'">Фотографии ↗</a></p></div>';
+function render(){
+ const q=document.getElementById('query').value.trim().toLowerCase();
+ const found=files.filter(item=>{
+  const matchesType=filter==='all'||item.type===filter;
+  const text=(item.name+' '+item.tags.join(' ')).toLowerCase();
+  return matchesType&&(!q||text.includes(q));
+ });
+
+ document.getElementById('stats').textContent=
+  'Найдено: '+found.length+' • Всего: '+files.length;
+
+ document.getElementById('empty').style.display=found.length?'none':'block';
+
+ document.getElementById('results').innerHTML=found.map(item=>{
+  const index=files.indexOf(item);
+  const media=item.type==='image'
+   ?'<img src="'+item.url+'" alt="">'
+   :'<video src="'+item.url+'" controls preload="metadata"></video>';
+
+  return '<div class="item">'+media+
+   '<div class="item-info">'+
+   '<div class="item-name">'+safe(item.name)+'</div>'+
+   '<div class="tags">'+(item.tags.map(safe).join(', ')||'Без меток')+'</div>'+
+   '<button onclick="addTag('+index+')">＋ Добавить метку</button>'+
+   '</div></div>';
+ }).join('');
 }
 
-function aiSearch(){
- let v=document.getElementById('aiInput').value.trim();
- let r=document.getElementById('aiResult');
- if(!v){r.innerHTML='<p>Введи модель автомобиля.</p>';return;}
- r.innerHTML='<div class="card"><h3>'+safe(v)+'</h3><p>Поиск технических характеристик и информации:</p><a target="_blank" rel="noopener" href="https://www.google.com/search?q='+encodeURIComponent(v+' specs engine power dimensions')+'">Характеристики ↗</a><p><a target="_blank" rel="noopener" href="https://www.google.com/search?q='+encodeURIComponent(v+' history generations')+'">История модели ↗</a></p></div>';
-}
-
-function gallerySearch(){
- let v=document.getElementById('galleryInput').value.trim();
- let r=document.getElementById('galleryResult');
- if(!v){r.innerHTML='<p>Введи название автомобиля.</p>';return;}
- r.innerHTML='<div class="card"><a target="_blank" rel="noopener" href="https://www.google.com/search?tbm=isch&q='+encodeURIComponent(v)+'">Открыть фотографии '+safe(v)+' ↗</a></div>';
-}
-
-function videoSearch(){
- let v=document.getElementById('videoInput').value.trim();
- let r=document.getElementById('videoResult');
- if(!v){r.innerHTML='<p>Введи запрос.</p>';return;}
- r.innerHTML='<div class="card"><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query='+encodeURIComponent(v)+'">Смотреть видео ↗</a></div>';
-}
-
-function setLanguage(){
- let v=document.getElementById('lang').value;
- document.getElementById('langStatus').textContent=
- v==='ru'?'Выбран русский язык.':'English selected. Full translation is coming soon.';
+function addTag(index){
+ const tag=prompt('Какой автомобиль изображён? Например: Toyota Mark II');
+ if(!tag||!tag.trim())return;
+ files[index].tags.push(tag.trim());
+ render();
 }
 </script>
-
 </body>
 </html>
+
 
     
