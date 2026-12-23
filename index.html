@@ -1,591 +1,213 @@
 
+
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<meta name="theme-color" content="#08090d">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
 <title>AMBLERA</title>
+
 <style>
-:root{
---bg:#08090d;--panel:#12151c;--panel2:#1b202b;
---text:#f5f5f7;--muted:#9299a8;--red:#e53945;
---line:#282d38;
-}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);
-font-family:Arial,sans-serif;padding-bottom:85px}
-header{height:76px;padding:12px 18px;display:flex;
-align-items:center;justify-content:space-between;
-border-bottom:1px solid var(--line);background:#0d0f15}
-.logo{font-size:25px;font-weight:900;letter-spacing:3px}
-.logo span{color:var(--red)}
-.sub{font-size:9px;color:var(--muted);letter-spacing:3px;margin-top:4px}
-.plate{border:2px solid #ddd;background:#eee;color:#111;
-padding:5px 8px;font-weight:bold;border-radius:4px;font-size:12px}
-main{max-width:760px;margin:auto;padding:17px}
-h2{font-size:22px;margin:12px 0}
-h3{font-size:15px}
-p{font-size:13px;color:var(--muted);line-height:1.55}
-.card{background:var(--panel);border:1px solid var(--line);
-border-radius:15px;padding:15px;margin-bottom:11px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
-.tile{min-height:120px;display:flex;flex-direction:column;
-justify-content:space-between;cursor:pointer}
-.tile .emoji{font-size:28px}
-.tile strong{font-size:14px}
-.muted{font-size:11px;color:var(--muted)}
-button,input,select{font:inherit}
-button{border:0;cursor:pointer}
-.primary{background:var(--red);color:white;padding:13px 17px;
-border-radius:11px;font-weight:bold}
-.secondary{background:var(--panel2);color:white;padding:11px;
-border-radius:10px}
-input,select{width:100%;padding:14px;background:var(--panel);
-color:var(--text);border:1px solid var(--line);
-border-radius:11px;margin:7px 0;outline:none}
-input:focus{border-color:var(--red)}
-.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-.toolbar button{flex:1}
-.hidden{display:none!important}
-nav{position:fixed;bottom:0;left:0;right:0;z-index:10;
-background:#10131a;border-top:1px solid var(--line);
-display:flex;justify-content:space-around;padding:9px 2px}
-nav button{background:none;color:var(--muted);font-size:10px;
-display:flex;flex-direction:column;align-items:center;gap:5px}
-nav button b{font-size:21px}
-nav button.active{color:var(--red)}
-.file{display:flex;align-items:center;gap:10px}
-.file img,.file video{width:65px;height:65px;object-fit:cover;
-border-radius:9px;background:var(--panel2)}
-.file-info{flex:1;min-width:0}
-.file-info strong{display:block;overflow:hidden;text-overflow:ellipsis}
-.file-actions{display:flex;gap:4px}
-.file-actions button{padding:9px}
-.folder{cursor:pointer;display:flex;align-items:center;gap:12px}
-.folder-icon{font-size:25px}
-a{color:#ff737c}
-a:hover{color:white}
-.result{line-height:1.6;font-size:14px;white-space:pre-wrap}
-hr{border:0;border-top:1px solid var(--line);margin:16px 0}
-#viewer{position:fixed;inset:0;background:#000e;z-index:30;
-display:flex;align-items:center;justify-content:center;padding:15px}
-#viewer img,#viewer video{max-width:100%;max-height:85vh}
-#viewer button{position:absolute;top:20px;right:20px}
-.light{--bg:#f0f1f5;--panel:#fff;--panel2:#e4e6ed;
---text:#171923;--muted:#656b7b;--line:#d6d9e2}
-.light header,.light nav{background:#fff}
-.light input,.light select{color:#171923}
-.small{font-size:11px}
-.hero{background:linear-gradient(140deg,#171c28,#090a0f);
-border:1px solid #333b49;border-radius:17px;padding:19px;
-margin:12px 0 17px}
-.hero .big{font-size:12px;color:var(--red);letter-spacing:3px}
-.hero h2{font-size:26px;margin:9px 0}
-.tag{display:inline-block;background:#28202a;color:#ff737c;
-border-radius:20px;padding:5px 9px;font-size:10px}
+body{
+ margin:0;background:#080808;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:22px;text-align:center;
+ border-bottom:1px solid #292929;
+}
+.logo{font-size:30px;font-weight:900;letter-spacing:5px}
+.subtitle{color:#888;font-size:11px;letter-spacing:3px}
+nav{
+ display:flex;overflow-x:auto;gap:8px;
+ padding:12px;background:#111;
+}
+button{
+ background:#202020;color:white;border:1px solid #333;
+ padding:12px 16px;border-radius:9px;
+ cursor:pointer;font-weight:bold;
+}
+button:active{background:#555}
+nav button.active{background:white;color:black}
+main{padding:18px;max-width:750px;margin:auto}
+section{display:none}
+section.active{display:block}
+h2{font-size:23px}
+p{color:#aaa;line-height:1.6}
+input,select{
+ width:100%;padding:15px;margin:8px 0;
+ background:#181818;border:1px solid #444;
+ color:white;border-radius:9px;font-size:16px;
+}
+.action{width:100%;margin-top:10px;background:white;color:black}
+.panel{
+ background:#141414;border:1px solid #292929;
+ border-radius:14px;padding:17px;margin:12px 0;
+}
+footer{text-align:center;color:#666;padding:30px;font-size:12px}
+a{color:white}
 </style>
 </head>
+
 <body>
 
 <header>
- <div>
-  <div class="logo">AMB<span>L</span>ERA</div>
-  <div class="sub">JDM AUTOMOTIVE LIBRARY</div>
- </div>
- <div class="plate">M777KA64</div>
+<div class="logo">AMBLERA</div>
+<div class="subtitle">JAPANESE AUTOMOTIVE CULTURE</div>
 </header>
+
+<nav>
+<button class="active" data-page="home">Главная</button>
+<button data-page="search">Поиск авто</button>
+<button data-page="info">AI CAR INFO</button>
+<button data-page="gallery">Галерея</button>
+<button data-page="video">Видео</button>
+<button data-page="settings">Настройки</button>
+</nav>
 
 <main>
 
-<!-- ГЛАВНАЯ -->
-<section id="home">
- <div class="hero">
-  <div class="big">AUTOMOTIVE EXPERIENCE</div>
-  <h2>Добро пожаловать.</h2>
-  <p>Твоя автомобильная библиотека. Всё о машинах в одном месте.</p>
-  <span class="tag">AMBLERA 3.0</span>
- </div>
- <div class="grid">
-  <div class="card tile" onclick="show('garage')">
-   <span class="emoji">🏎️</span>
-   <strong>Мой гараж</strong>
-   <span class="muted">Фото, видео, папки</span>
-  </div>
-  <div class="card tile" onclick="show('search')">
-   <span class="emoji">🔎</span>
-   <strong>Поиск автомобилей</strong>
-   <span class="muted">Поиск моделей</span>
-  </div>
-  <div class="card tile" onclick="show('internet')">
-   <span class="emoji">🌐</span>
-   <strong>Интернет-поиск</strong>
-   <span class="muted">Фотографии и видео</span>
-  </div>
-  <div class="card tile" onclick="show('ai')">
-   <span class="emoji">🤖</span>
-   <strong>AI CAR INFO</strong>
-   <span class="muted">Информация об авто</span>
-  </div>
- </div>
- <h3>Быстрый доступ</h3>
- <div class="card" onclick="show('favorites')">⭐ Избранное</div>
- <div class="card" onclick="show('settings')">⚙️ Настройки</div>
+<section id="home" class="active">
+<h2>Добро пожаловать в AMBLERA</h2>
+<p>Твоя автомобильная энциклопедия в мире JDM и не только.</p>
+<div class="panel">
+<h3>AMBLERA</h3>
+<p>Поиск автомобилей, характеристики, фотографии и видео.</p>
+</div>
 </section>
 
-<!-- ГАРАЖ -->
-<section id="garage" class="hidden">
- <h2>Мой гараж</h2>
- <p id="folderPath">Все материалы</p>
- <div class="toolbar">
-  <button class="primary" onclick="newFolder()">＋ Папка</button>
-  <button class="secondary" onclick="document.getElementById('upload').click()">＋ Добавить</button>
-  <input id="upload" type="file" accept="image/*,video/*" multiple hidden onchange="uploadFiles(this.files)">
- </div>
- <div id="folders"></div>
- <div id="files"></div>
+<section id="search">
+<h2>Поиск автомобилей</h2>
+<input id="carSearch" placeholder="Например: Toyota Chaser">
+<button class="action" onclick="searchCar()">Найти автомобиль</button>
+<div id="searchResult"></div>
 </section>
 
-<!-- ПОИСК -->
-<section id="search" class="hidden">
- <h2>Поиск автомобилей</h2>
- <p>Найди интересующую тебя модель.</p>
- <input id="carSearch" placeholder="Например: Nissan Laurel C35">
- <button class="primary" onclick="carSearch()">Найти автомобиль</button>
- <div id="carLinks" class="card hidden"></div>
+<section id="info">
+<h2>AI CAR INFO</h2>
+<p>Информация об автомобилях.</p>
+<input id="carName" placeholder="Название автомобиля">
+<button class="action" onclick="getCarInfo()">Узнать информацию</button>
+<div id="carResult"></div>
 </section>
 
-<!-- ИНТЕРНЕТ -->
-<section id="internet" class="hidden">
- <h2>Интернет-поиск</h2>
- <p>Ищи фотографии и видеоролики автомобилей.</p>
- <input id="webQuery" placeholder="Например: Toyota Chaser JZX100">
- <div class="toolbar">
-  <button class="primary" onclick="webSearch('images')">📷 Фотографии</button>
-  <button class="secondary" onclick="webSearch('videos')">▶ Видео</button>
- </div>
- <div id="webResults" class="card hidden"></div>
+<section id="gallery">
+<h2>Галерея</h2>
+<p>Фотографии автомобилей.</p>
+<input id="gallerySearch" placeholder="Например: Nissan Silvia S15">
+<button class="action" onclick="openGallery()">Искать фотографии</button>
+<div id="galleryResult"></div>
 </section>
 
-<!-- AI CAR INFO -->
-<section id="ai" class="hidden">
- <div class="hero">
-  <div class="big">AMBLERA INTELLIGENCE</div>
-  <h2>AI CAR INFO</h2>
-  <p>Бесплатный поиск автомобильной информации.</p>
-  <span class="tag">FREE EDITION</span>
- </div>
- <input id="aiCar" placeholder="Марка, модель, поколение">
- <button class="primary" onclick="askAI()">🔎 Найти информацию</button>
- <div id="aiResult" class="card hidden" style="margin-top:15px">
-  <div id="aiText" class="result"></div>
- </div>
- <p class="small">Источники: Wikipedia API и открытые интернет-ресурсы. Это информационный поиск, а не генеративная нейросеть.</p>
+<section id="video">
+<h2>Видео</h2>
+<p>Поиск автомобильных видеороликов.</p>
+<input id="videoSearch" placeholder="Например: JDM builds">
+<button class="action" onclick="openVideo()">Искать видео</button>
+<div id="videoResult"></div>
 </section>
 
-<!-- ИЗБРАННОЕ -->
-<section id="favorites" class="hidden">
- <h2>⭐ Избранное</h2>
- <div id="favoriteFiles"></div>
-</section>
-
-<!-- НАСТРОЙКИ -->
-<section id="settings" class="hidden">
- <h2>Настройки</h2>
- <div class="card">
-  <h3>🌍 Язык</h3>
-  <select id="language" onchange="setLanguage(this.value)">
-   <option value="ru">Русский</option>
-   <option value="en">English</option>
-   <option value="nl">Nederlands</option>
-   <option value="de">Deutsch</option>
-   <option value="ja">日本語</option>
-   <option value="fr">Français</option>
-   <option value="es">Español</option>
-  </select>
-  <p>Выбор языка сохранён. Полная локализация всех экранов пока не реализована.</p>
- </div>
- <div class="card">
-  <h3>🎨 Оформление</h3>
-  <button class="secondary" onclick="toggleTheme()">Сменить тему</button>
- </div>
- <div class="card">
-  <h3>💾 Резервная копия</h3>
-  <button class="secondary" onclick="exportData()">Экспорт списка файлов</button>
-  <p>Для резервной копии самих фотографий и видео понадобится отдельный экспорт.</p>
- </div>
- <div class="card">
-  <h3>ℹ️ О приложении</h3>
-  <p>AMBLERA 3.0</p>
-  <p>JDM Automotive Library</p>
-  <p>Made for car enthusiasts.</p>
- </div>
+<section id="settings">
+<h2>Настройки</h2>
+<div class="panel">
+<p>Язык приложения</p>
+<select id="language" onchange="changeLanguage()">
+<option value="ru">Русский</option>
+<option value="en">English</option>
+</select>
+</div>
+<div class="panel">
+<p>AMBLERA © 2026</p>
+<p>Automotive culture project.</p>
+</div>
 </section>
 
 </main>
 
-<nav>
- <button class="active" data-page="home" onclick="show('home')"><b>⌂</b>Главная</button>
- <button data-page="garage" onclick="show('garage')"><b>▣</b>Гараж</button>
- <button data-page="search" onclick="show('search')"><b>⌕</b>Поиск</button>
- <button data-page="ai" onclick="show('ai')"><b>✧</b>AI INFO</button>
- <button data-page="settings" onclick="show('settings')"><b>⚙</b>Настройки</button>
-</nav>
-
-<div id="viewer" class="hidden" onclick="closeViewer()">
- <button class="primary">Закрыть ✕</button>
- <div id="viewerContent"></div>
-</div>
+<footer>AMBLERA • DRIVE YOUR CULTURE</footer>
 
 <script>
-const DB_NAME='AMBLERA_DATABASE';
-const STORE='media';
-let db;
-let currentFolder=null;
-let folders=JSON.parse(localStorage.getItem('amblera_folders')||'[]');
-let records=JSON.parse(localStorage.getItem('amblera_records')||'[]');
+const pages=document.querySelectorAll('main section');
+const navButtons=document.querySelectorAll('nav button');
 
-function save(){
- localStorage.setItem('amblera_folders',JSON.stringify(folders));
- localStorage.setItem('amblera_records',JSON.stringify(records));
-}
+navButtons.forEach(button=>{
+ button.addEventListener('click',()=>{
+  pages.forEach(page=>page.classList.remove('active'));
+  navButtons.forEach(b=>b.classList.remove('active'));
 
-function initDB(){
- return new Promise((resolve,reject)=>{
-  const req=indexedDB.open(DB_NAME,1);
-  req.onupgradeneeded=()=>{
-   const d=req.result;
-   if(!d.objectStoreNames.contains(STORE))
-    d.createObjectStore(STORE,{keyPath:'id'});
-  };
-  req.onsuccess=()=>{db=req.result;resolve()};
-  req.onerror=()=>reject(req.error);
+  document.getElementById(button.dataset.page)
+   .classList.add('active');
+
+  button.classList.add('active');
+  window.scrollTo(0,0);
  });
-}
+});
 
-function storeBlob(id,blob){
- return new Promise((resolve,reject)=>{
-  const tx=db.transaction(STORE,'readwrite');
-  tx.objectStore(STORE).put({id,blob});
-  tx.oncomplete=resolve;
-  tx.onerror=()=>reject(tx.error);
- });
-}
+function searchCar(){
+ const value=document.getElementById('carSearch').value.trim();
+ const result=document.getElementById('searchResult');
 
-function getBlob(id){
- return new Promise((resolve,reject)=>{
-  const tx=db.transaction(STORE,'readonly');
-  const req=tx.objectStore(STORE).get(id);
-  req.onsuccess=()=>resolve(req.result?.blob);
-  req.onerror=()=>reject(req.error);
- });
-}
-
-function deleteBlob(id){
- return new Promise(resolve=>{
-  const tx=db.transaction(STORE,'readwrite');
-  tx.objectStore(STORE).delete(id);
-  tx.oncomplete=resolve;
- });
-}
-
-function show(page){
- document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
- document.getElementById(page).classList.remove('hidden');
- document.querySelectorAll('nav button').forEach(b=>{
-  b.classList.toggle('active',b.dataset.page===page);
- });
- if(page==='garage')renderGarage();
- if(page==='favorites')renderFavorites();
-}
-
-function newFolder(){
- const name=prompt('Название папки:');
- if(!name||!name.trim())return;
- folders.push({
-  id:crypto.randomUUID(),
-  name:name.trim(),
-  parent:currentFolder
- });
- save();renderGarage();
-}
-
-function openFolder(id){
- currentFolder=id;
- renderGarage();
-}
-
-function goBack(){
- if(!currentFolder)return;
- const f=folders.find(x=>x.id===currentFolder);
- currentFolder=f?.parent??null;
- renderGarage();
-}
-
-async function uploadFiles(list){
- for(const file of list){
-  if(!file.type.startsWith('image/')&&!file.type.startsWith('video/'))continue;
-  const id=crypto.randomUUID();
-  await storeBlob(id,file);
-  records.push({
-   id,name:file.name,type:file.type,
-   folder:currentFolder,favorite:false,date:Date.now()
-  });
- }
- save();renderGarage();
- document.getElementById('upload').value='';
-}
-
-async function renderGarage(){
- const folderEl=document.getElementById('folders');
- const fileEl=document.getElementById('files');
- const current=folders.find(f=>f.id===currentFolder);
- document.getElementById('folderPath').textContent=
-  current?current.name:'Все материалы';
- folderEl.innerHTML='';
- if(currentFolder){
-  const back=document.createElement('button');
-  back.className='secondary';
-  back.textContent='← Назад';
-  back.onclick=goBack;
-  folderEl.append(back);
- }
- folders.filter(f=>f.parent===currentFolder).forEach(f=>{
-  const el=document.createElement('div');
-  el.className='card folder';
-  const icon=document.createElement('span');
-  icon.className='folder-icon';
-  icon.textContent='📁';
-  const name=document.createElement('strong');
-  name.textContent=f.name;
-  el.append(icon,name);
-  el.onclick=()=>openFolder(f.id);
-  folderEl.append(el);
- });
- fileEl.innerHTML='';
- const items=records.filter(r=>r.folder===currentFolder);
- for(const r of items){
-  const el=document.createElement('div');
-  el.className='card file';
-  const blob=await getBlob(r.id);
-  const url=blob?URL.createObjectURL(blob):'';
-  const media=document.createElement(r.type.startsWith('video/')?'video':'img');
-  media.src=url;
-  if(media.tagName==='VIDEO')media.muted=true;
-  const info=document.createElement('div');
-  info.className='file-info';
-  const name=document.createElement('strong');
-  name.textContent=r.name;
-  const status=document.createElement('span');
-  status.className='muted';
-  status.textContent=r.favorite?'⭐ Избранное':'Материал';
-  info.append(name,status);
-  const actions=document.createElement('div');
-  actions.className='file-actions';
-  const fav=document.createElement('button');
-  fav.className='secondary';
-  fav.textContent=r.favorite?'★':'☆';
-  fav.onclick=()=>{r.favorite=!r.favorite;save();renderGarage()};
-  const more=document.createElement('button');
-  more.className='secondary';
-  more.textContent='⋮';
-  more.onclick=()=>fileMenu(r);
-  media.onclick=()=>openViewer(url,r.type);
-  actions.append(fav,more);
-  el.append(media,info,actions);
-  fileEl.append(el);
- }
-}
-
-function fileMenu(r){
- const action=prompt('1 — Переименовать\\n2 — Переместить\\n3 — Удалить');
- if(action==='1'){
-  const name=prompt('Новое название:',r.name);
-  if(name){r.name=name;save();renderGarage()}
- }
- if(action==='2'){
-  const list=folders.map((f,i)=>`${i+1}. ${f.name}`).join('\\n');
-  const n=prompt('Номер папки:\\n0 — Главная\\n'+list);
-  if(n!==null){
-   const index=Number(n)-1;
-   r.folder=n==='0'?null:folders[index]?.id??r.folder;
-   save();renderGarage();
-  }
- }
- if(action==='3'&&confirm('Удалить файл?')){
-  records=records.filter(x=>x.id!==r.id);
-  deleteBlob(r.id);save();renderGarage();
- }
-}
-
-function openViewer(url,type){
- const content=document.getElementById('viewerContent');
- content.innerHTML='';
- const el=document.createElement(type.startsWith('video/')?'video':'img');
- el.src=url;
- if(type.startsWith('video/'))el.controls=true;
- content.append(el);
- document.getElementById('viewer').classList.remove('hidden');
-}
-
-function closeViewer(){
- document.getElementById('viewer').classList.add('hidden');
- document.getElementById('viewerContent').innerHTML='';
-}
-
-async function renderFavorites(){
- const el=document.getElementById('favoriteFiles');
- el.innerHTML='';
- for(const r of records.filter(r=>r.favorite)){
-  const card=document.createElement('div');
-  card.className='card file';
-  const blob=await getBlob(r.id);
-  const url=blob?URL.createObjectURL(blob):'';
-  const media=document.createElement(r.type.startsWith('video/')?'video':'img');
-  media.src=url;
-  const name=document.createElement('strong');
-  name.textContent=r.name;
-  const info=document.createElement('div');
-  info.className='file-info';
-  info.append(name);
-  media.onclick=()=>openViewer(url,r.type);
-  const remove=document.createElement('button');
-  remove.className='secondary';
-  remove.textContent='★';
-  remove.onclick=()=>{r.favorite=false;save();renderFavorites()};
-  card.append(media,info,remove);
-  el.append(card);
- }
- if(!el.children.length)el.textContent='Пока ничего нет.';
-}
-
-function carSearch(){
- const q=document.getElementById('carSearch').value.trim();
- if(!q)return alert('Введи модель автомобиля.');
- const el=document.getElementById('carLinks');
- el.innerHTML='';
- el.classList.remove('hidden');
- const searches=[
-  ['📷 Фотографии',`https://www.google.com/search?tbm=isch&q=${encodeURIComponent(q)}`],
-  ['📋 Характеристики',`https://www.google.com/search?q=${encodeURIComponent(q+' specifications')}`],
-  ['▶ Видео',`https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`],
-  ['📚 История модели',`https://www.google.com/search?q=${encodeURIComponent(q+' history')}`]
- ];
- searches.forEach(([name,url])=>{
-  const a=document.createElement('a');
-  a.href=url;a.target='_blank';a.rel='noopener';
-  a.textContent=name;
-  a.style.display='block';
-  a.style.padding='12px';
-  el.append(a);
- });
-}
-
-function webSearch(type){
- const q=document.getElementById('webQuery').value.trim();
- if(!q)return alert('Напиши, что искать.');
- const url=type==='images'
-  ?`https://www.google.com/search?tbm=isch&q=${encodeURIComponent(q)}`
-  :`https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`;
- const el=document.getElementById('webResults');
- el.classList.remove('hidden');
- el.innerHTML='';
- const a=document.createElement('a');
- a.href=url;a.target='_blank';a.rel='noopener';
- a.textContent=type==='images'?'📷 Открыть фотографии':'▶ Открыть видео';
- el.append(a);
-}
-
-async function askAI(){
- const car=document.getElementById('aiCar').value.trim();
- if(!car)return alert('Введи название автомобиля.');
- const box=document.getElementById('aiResult');
- const output=document.getElementById('aiText');
- box.classList.remove('hidden');
- output.textContent='🔎 Ищем информацию...';
-
- async function searchWiki(lang){
-  const base=`https://${lang}.wikipedia.org/w/api.php`;
-  const params=new URLSearchParams({
-   action:'query',list:'search',srsearch:car,
-   srlimit:'5',format:'json',origin:'*'
-  });
-  const response=await fetch(base+'?'+params);
-  if(!response.ok)throw Error('Search error');
-  const data=await response.json();
-  if(!data.query.search.length)return null;
-  const title=data.query.search[0].title;
-  const detail=new URLSearchParams({
-   action:'query',prop:'extracts',exintro:'1',
-   explaintext:'1',titles:title,format:'json',origin:'*'
-  });
-  const response2=await fetch(base+'?'+detail);
-  if(!response2.ok)throw Error('Article error');
-  const data2=await response2.json();
-  const pages=Object.values(data2.query.pages);
-  return {title,extract:pages[0]?.extract||'',lang};
+ if(!value){
+  result.innerHTML='<p>Введите название автомобиля.</p>';
+  return;
  }
 
- try{
-  let result=await searchWiki('ru');
-  if(!result||!result.extract)result=await searchWiki('en');
-  output.innerHTML='';
-  if(result&&result.extract){
-   const heading=document.createElement('h3');
-   heading.textContent='🚘 '+result.title;
-   output.append(heading);
-   const description=document.createElement('p');
-   description.textContent=result.extract;
-   output.append(description);
-   const source=document.createElement('a');
-   source.href=`https://${result.lang}.wikipedia.org/wiki/${encodeURIComponent(result.title.replaceAll(' ','_'))}`;
-   source.target='_blank';source.rel='noopener';
-   source.textContent='📖 Читать оригинальную статью';
-   output.append(source);
-  }else{
-   const msg=document.createElement('p');
-   msg.textContent='В энциклопедии информация не найдена.';
-   output.append(msg);
-  }
-  const divider=document.createElement('hr');
-  output.append(divider);
-  const heading=document.createElement('h3');
-  heading.textContent='Дополнительная информация';
-  output.append(heading);
-  const queries=[
-   ['Характеристики',car+' технические характеристики'],
-   ['Двигатели',car+' engine specifications'],
-   ['Поколения',car+' generations'],
-   ['Комплектации',car+' trim levels'],
-   ['Фотографии',car+' photos']
-  ];
-  queries.forEach(([label,query])=>{
-   const a=document.createElement('a');
-   a.href='https://www.google.com/search?q='+encodeURIComponent(query);
-   a.target='_blank';a.rel='noopener';
-   a.textContent='🔎 '+label;
-   a.style.display='block';a.style.padding='9px 0';
-   output.append(a);
-  });
- }catch(error){
-  output.textContent='Не удалось получить информацию. Проверь интернет-соединение и попробуй ещё раз.';
+ result.innerHTML='<div class="panel"><h3>'+escapeHTML(value)+'</h3><p>Результаты интернет-поиска:</p><a target="_blank" rel="noopener" href="https://www.google.com/search?q='+encodeURIComponent(value+' car')+'">Открыть поиск автомобилей ↗</a></div>';
+}
+
+function getCarInfo(){
+ const value=document.getElementById('carName').value.trim();
+ const result=document.getElementById('carResult');
+
+ if(!value){
+  result.innerHTML='<p>Введите название автомобиля.</p>';
+  return;
  }
+
+ result.innerHTML='<div class="panel"><h3>'+escapeHTML(value)+'</h3><p>AI CAR INFO пока работает в режиме интернет-поиска.</p><a target="_blank" rel="noopener" href="https://www.google.com/search?q='+encodeURIComponent(value+' specifications engine power')+'">Найти характеристики ↗</a></div>';
 }
 
-function toggleTheme(){
- document.body.classList.toggle('light');
- localStorage.setItem('amblera_theme',
-  document.body.classList.contains('light')?'light':'dark');
+function openGallery(){
+ const value=document.getElementById('gallerySearch').value.trim();
+ const result=document.getElementById('galleryResult');
+
+ if(!value){
+  result.innerHTML='<p>Введите название автомобиля.</p>';
+  return;
+ }
+
+ result.innerHTML='<div class="panel"><a target="_blank" rel="noopener" href="https://www.google.com/search?tbm=isch&q='+encodeURIComponent(value)+'">Открыть фотографии ↗</a></div>';
 }
 
-function setLanguage(lang){
- localStorage.setItem('amblera_language',lang);
- alert('Язык сохранён. Полная локализация будет добавлена отдельным обновлением.');
+function openVideo(){
+ const value=document.getElementById('videoSearch').value.trim();
+ const result=document.getElementById('videoResult');
+
+ if(!value){
+  result.innerHTML='<p>Введите запрос.</p>';
+  return;
+ }
+
+ result.innerHTML='<div class="panel"><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query='+encodeURIComponent(value)+'">Открыть видео на YouTube ↗</a></div>';
 }
 
-function exportData(){
- const data=JSON.stringify({folders,records},null,2);
- const blob
+function escapeHTML(value){
+ return value.replace(/[&<>"']/g,char=>({
+  '&':'&amp;','<':'&lt;','>':'&gt;',
+  '"':'&quot;',"'":'&#39;'
+ })[char]);
+}
 
+function changeLanguage(){
+ const language=document.getElementById('language').value;
+ alert(language==='en'?'English language selected. Full translation is coming soon.':'Русский язык выбран.');
+}
+</script>
+
+</body>
+</html>
 
     
