@@ -1,0 +1,20 @@
+
+{
+  "name": "JDM AMBLERA",
+  "short_name": "AMBLERA",
+  "description": "Your personal JDM universe",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#090b10",
+  "theme_color": "#090b10",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
