@@ -3,208 +3,499 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#090b10">
 <title>AMBLERA</title>
-
 <style>
-* {
-    box-sizing: border-box;
+:root {
+ --bg:#090b10;--panel:#12151d;--panel2:#191e29;
+ --text:#f4f5f8;--muted:#858b9b;
+ --red:#e53945;--line:#272d39;
 }
-
-body {
-    margin: 0;
-    background: #080808;
-    color: white;
-    font-family: Arial, sans-serif;
-    min-height: 100vh;
-}
-
-header {
-    padding: 25px 15px;
-    text-align: center;
-    border-bottom: 1px solid #222;
-}
-
-.logo {
-    font-size: 30px;
-    font-weight: 900;
-    letter-spacing: 7px;
-}
-
-header p {
-    color: #777;
-    font-size: 11px;
-    letter-spacing: 3px;
-}
-
-main {
-    max-width: 650px;
-    margin: 45px auto;
-    padding: 20px;
-}
-
-h2 {
-    font-size: 23px;
-    letter-spacing: 2px;
-}
-
-.description {
-    color: #888;
-    line-height: 1.5;
-    font-size: 14px;
-}
-
-.search {
-    display: flex;
-    gap: 8px;
-    margin-top: 25px;
-}
-
-input {
-    flex: 1;
-    min-width: 0;
-    padding: 16px;
-    border: 1px solid #333;
-    background: #171717;
-    color: white;
-    border-radius: 10px;
-    font-size: 15px;
-}
-
-button {
-    border: none;
-    background: white;
-    color: black;
-    padding: 0 18px;
-    border-radius: 10px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-button:disabled {
-    opacity: .5;
-}
-
-.result {
-    margin-top: 25px;
-    padding: 20px;
-    background: #151515;
-    border: 1px solid #292929;
-    border-radius: 12px;
-    line-height: 1.7;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-}
-
-footer {
-    text-align: center;
-    color: #555;
-    padding: 30px;
-    font-size: 11px;
-    letter-spacing: 2px;
-}
-
-@media(max-width: 400px) {
-    .search {
-        flex-direction: column;
-    }
-
-    button {
-        padding: 15px;
-    }
-}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+ font-family:Arial,sans-serif;padding-bottom:85px}
+header{padding:20px 17px 14px;display:flex;
+ align-items:center;justify-content:space-between;
+ border-bottom:1px solid var(--line)}
+.logo{font-size:25px;font-weight:900;letter-spacing:3px}
+.logo span{color:var(--red)}
+.sub{font-size:9px;color:var(--muted);letter-spacing:3px;margin-top:4px}
+main{padding:17px;max-width:750px;margin:auto}
+h2{font-size:21px;margin:12px 0}
+h3{font-size:15px}
+p{color:var(--muted);line-height:1.5;font-size:13px}
+button,input,select{font:inherit}
+button{border:0;cursor:pointer}
+.primary{background:var(--red);color:white;padding:13px 17px;
+ border-radius:12px;font-weight:bold}
+.secondary{background:var(--panel2);color:white;padding:12px;
+ border-radius:11px}
+input,select{width:100%;padding:14px;background:var(--panel);
+ color:white;border:1px solid var(--line);border-radius:11px;
+ outline:none;margin:7px 0}
+input:focus{border-color:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.card{background:var(--panel);border:1px solid var(--line);
+ border-radius:15px;padding:15px;margin-bottom:10px}
+.tile{min-height:110px;display:flex;flex-direction:column;
+ justify-content:space-between;cursor:pointer}
+.tile .emoji{font-size:27px}
+.tile strong{font-size:14px}
+.muted{color:var(--muted);font-size:12px}
+.hidden{display:none!important}
+nav{position:fixed;bottom:0;left:0;right:0;
+ background:#10131a;border-top:1px solid var(--line);
+ display:flex;justify-content:space-around;padding:9px 2px;
+ z-index:10}
+nav button{background:none;color:var(--muted);
+ font-size:10px;display:flex;flex-direction:column;
+ align-items:center;gap:5px;padding:5px}
+nav button b{font-size:20px}
+nav button.active{color:var(--red)}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.toolbar button{flex:1}
+.file{display:flex;align-items:center;gap:12px}
+.file img,.file video{width:68px;height:68px;
+ object-fit:cover;border-radius:9px;background:var(--panel2)}
+.file-info{flex:1;min-width:0}
+.file-info strong{display:block;overflow:hidden;text-overflow:ellipsis}
+.result{white-space:pre-wrap;line-height:1.6;font-size:14px}
+.folder{cursor:pointer}
+.folder-icon{font-size:25px}
+hr{border:0;border-top:1px solid var(--line);margin:17px 0}
+label{font-size:12px;color:var(--muted)}
+a{color:#ff737c}
+body.light{--bg:#f0f1f5;--panel:#fff;--panel2:#e4e6ed;
+ --text:#171923;--muted:#656b7b;--line:#d6d9e2}
+body.light nav{background:#fff}
+body.light input,body.light select{color:#171923}
+body.light option{background:white;color:#171923}
+#viewer{position:fixed;inset:0;background:#000e;z-index:30;
+ display:flex;align-items:center;justify-content:center;padding:15px}
+#viewer img,#viewer video{max-width:100%;max-height:85vh}
+#viewer button{position:absolute;top:20px;right:20px}
+.small{font-size:11px}
 </style>
 </head>
-
 <body>
-
 <header>
-    <div class="logo">AMBLERA</div>
-    <p>JAPANESE AUTOMOTIVE CULTURE</p>
+ <div>
+  <div class="logo">AMB<span>L</span>ERA</div>
+  <div class="sub">JDM AUTOMOTIVE LIBRARY</div>
+ </div>
+ <div style="text-align:right">
+  <div style="font-size:11px;color:var(--red)">M777KA64</div>
+  <div class="muted">VERSION 2.0</div>
+ </div>
 </header>
 
 <main>
+<section id="home">
+ <h2>Добро пожаловать.</h2>
+ <p>Твоя автомобильная библиотека.</p>
+ <div class="grid">
+  <div class="card tile" onclick="show('garage')">
+   <span class="emoji">🏎️</span><strong>Мой гараж</strong>
+   <span class="muted">Фото, видео и папки</span>
+  </div>
+  <div class="card tile" onclick="show('search')">
+   <span class="emoji">🔎</span><strong>Поиск автомобилей</strong>
+   <span class="muted">Найди свою машину</span>
+  </div>
+  <div class="card tile" onclick="show('internet')">
+   <span class="emoji">🌐</span><strong>Интернет-поиск</strong>
+   <span class="muted">Фото и видео</span>
+  </div>
+  <div class="card tile" onclick="show('ai')">
+   <span class="emoji">🤖</span><strong>AI CAR INFO</strong>
+   <span class="muted">Характеристики авто</span>
+  </div>
+ </div>
+ <h3>Быстрый доступ</h3>
+ <div class="card" onclick="show('favorites')">⭐ Избранное</div>
+ <div class="card" onclick="show('settings')">⚙️ Настройки</div>
+</section>
 
-    <h2>AI CAR INFO</h2>
+<section id="garage" class="hidden">
+ <h2>Мой гараж</h2>
+ <p id="folderPath">Все материалы</p>
+ <div class="toolbar">
+  <button class="primary" onclick="newFolder()">＋ Папка</button>
+  <button class="secondary" onclick="document.getElementById('upload').click()">＋ Добавить</button>
+  <input id="upload" type="file" accept="image/*,video/*" multiple hidden onchange="uploadFiles(this.files)">
+ </div>
+ <div id="folders"></div>
+ <div id="files"></div>
+</section>
 
-    <div class="description">
-        Узнай характеристики практически любого автомобиля
-        с помощью искусственного интеллекта.
-    </div>
+<section id="search" class="hidden">
+ <h2>Поиск автомобилей</h2>
+ <input id="carSearch" placeholder="Например: Nissan Laurel C35">
+ <button class="primary" onclick="carSearch()">Найти автомобиль</button>
+ <div id="carLinks" style="margin-top:15px"></div>
+ <p>Поиск использует реальные интернет-результаты.</p>
+</section>
 
-    <div class="search">
-        <input
-            id="car"
-            type="text"
-            placeholder="Например: Nissan Skyline R34"
-        >
+<section id="internet" class="hidden">
+ <h2>Интернет-поиск</h2>
+ <input id="webQuery" placeholder="Что ищем? Например: JZX100">
+ <div class="toolbar">
+  <button class="primary" onclick="webSearch('images')">📷 Фото</button>
+  <button class="secondary" onclick="webSearch('videos')">▶ Видео</button>
+ </div>
+ <div id="webResults" class="card hidden"></div>
+</section>
 
-        <button id="searchBtn" onclick="searchCar()">
-            НАЙТИ
-        </button>
-    </div>
+<section id="ai" class="hidden">
+ <h2>AI CAR INFO</h2>
+ <p>Узнай подробную информацию об автомобиле.</p>
+ <input id="aiCar" placeholder="Марка, модель, поколение">
+ <button class="primary" onclick="askAI()">Получить информацию</button>
+ <div id="aiResult" class="card hidden">
+  <div class="result" id="aiText"></div>
+ </div>
+ <p class="small">Для настоящего AI требуется подключённый сервер.</p>
+</section>
 
-    <div class="result" id="result">
-        Здесь появится информация об автомобиле.
-    </div>
+<section id="favorites" class="hidden">
+ <h2>Избранное</h2>
+ <div id="favoriteFiles"></div>
+</section>
 
+<section id="settings" class="hidden">
+ <h2>Настройки</h2>
+ <div class="card">
+  <h3>🌍 Язык</h3>
+  <select id="language" onchange="setLanguage(this.value)">
+   <option value="ru">Русский</option>
+   <option value="en">English</option>
+   <option value="nl">Nederlands</option>
+   <option value="de">Deutsch</option>
+   <option value="ja">日本語</option>
+   <option value="fr">Français</option>
+   <option value="es">Español</option>
+  </select>
+  <p>Язык интерфейса. Перевод всех разделов будет подключён отдельным этапом.</p>
+ </div>
+ <div class="card">
+  <h3>🎨 Оформление</h3>
+  <button class="secondary" onclick="toggleTheme()">Сменить тему</button>
+ </div>
+ <div class="card">
+  <h3>💾 Данные</h3>
+  <button class="secondary" onclick="exportData()">Экспорт списка файлов</button>
+  <p>Сами фото и видео хранятся отдельно в локальной базе устройства.</p>
+ </div>
+ <div class="card">
+  <h3>AMBLERA</h3>
+  <p>JDM Automotive Library · 2.0</p>
+  <p>Made for car enthusiasts.</p>
+ </div>
+</section>
 </main>
 
-<footer>
-    AMBLERA © 2026
-</footer>
+<nav>
+ <button class="active" data-page="home" onclick="show('home')"><b>⌂</b>Главная</button>
+ <button data-page="garage" onclick="show('garage')"><b>▣</b>Гараж</button>
+ <button data-page="search" onclick="show('search')"><b>⌕</b>Поиск</button>
+ <button data-page="ai" onclick="show('ai')"><b>✧</b>AI INFO</button>
+ <button data-page="settings" onclick="show('settings')"><b>⚙</b>Настройки</button>
+</nav>
+
+<div id="viewer" class="hidden" onclick="closeViewer()">
+ <button class="primary">Закрыть ✕</button>
+ <div id="viewerContent"></div>
+</div>
 
 <script>
-async function searchCar() {
+const DB_NAME='AMBLERA_DATABASE';
+const STORE='media';
+let db;
+let currentFolder=null;
+let folders=JSON.parse(localStorage.getItem('amblera_folders')||'[]');
+let records=JSON.parse(localStorage.getItem('amblera_records')||'[]');
 
-    const car = document.getElementById("car").value.trim();
-    const result = document.getElementById("result");
-    const button = document.getElementById("searchBtn");
-
-    if (!car) {
-        result.textContent = "Сначала введи название автомобиля.";
-        return;
-    }
-
-    button.disabled = true;
-    result.textContent = "ИИ анализирует автомобиль...";
-
-    try {
-
-        const response = await fetch("/api/car-info", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({ car: car })
-        });
-
-        if (!response.ok) {
-            throw new Error("Сервер недоступен");
-        }
-
-        const data = await response.json();
-
-        result.textContent = data.answer;
-
-    } catch (error) {
-
-        result.textContent =
-            "AI CAR INFO пока не подключён к серверу.\n\n" +
-            "Интерфейс готов, но для работы ИИ " +
-            "нужно подключить API и сервер.";
-
-    } finally {
-        button.disabled = false;
-    }
+function save(){
+ localStorage.setItem('amblera_folders',JSON.stringify(folders));
+ localStorage.setItem('amblera_records',JSON.stringify(records));
 }
 
-document.getElementById("car").addEventListener("keydown", function(event) {
-    if (event.key === "Enter") {
-        searchCar();
-    }
-});
-</script>
+function initDB(){
+ return new Promise((resolve,reject)=>{
+  const req=indexedDB.open(DB_NAME,1);
+  req.onupgradeneeded=()=>{
+   const d=req.result;
+   if(!d.objectStoreNames.contains(STORE))
+    d.createObjectStore(STORE,{keyPath:'id'});
+  };
+  req.onsuccess=()=>{db=req.result;resolve()};
+  req.onerror=()=>reject(req.error);
+ });
+}
 
+function storeBlob(id,blob){
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction(STORE,'readwrite');
+  tx.objectStore(STORE).put({id,blob});
+  tx.oncomplete=resolve;
+  tx.onerror=()=>reject(tx.error);
+ });
+}
+
+function getBlob(id){
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction(STORE,'readonly');
+  const req=tx.objectStore(STORE).get(id);
+  req.onsuccess=()=>resolve(req.result?.blob);
+  req.onerror=()=>reject(req.error);
+ });
+}
+
+function deleteBlob(id){
+ return new Promise(resolve=>{
+  const tx=db.transaction(STORE,'readwrite');
+  tx.objectStore(STORE).delete(id);
+  tx.oncomplete=resolve;
+ });
+}
+
+function show(page){
+ document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
+ document.getElementById(page).classList.remove('hidden');
+ document.querySelectorAll('nav button').forEach(b=>{
+  b.classList.toggle('active',b.dataset.page===page);
+ });
+ if(page==='garage')renderGarage();
+ if(page==='favorites')renderFavorites();
+}
+
+function newFolder(){
+ const name=prompt('Название папки:');
+ if(!name||!name.trim())return;
+ folders.push({id:crypto.randomUUID(),name:name.trim(),parent:currentFolder});
+ save();renderGarage();
+}
+
+function openFolder(id){
+ currentFolder=id;
+ renderGarage();
+}
+
+function goBack(){
+ if(!currentFolder)return;
+ const f=folders.find(x=>x.id===currentFolder);
+ currentFolder=f?.parent??null;
+ renderGarage();
+}
+
+async function uploadFiles(list){
+ for(const file of list){
+  const id=crypto.randomUUID();
+  await storeBlob(id,file);
+  records.push({
+   id,name:file.name,type:file.type,
+   folder:currentFolder,favorite:false,
+   date:Date.now()
+  });
+ }
+ save();renderGarage();
+ document.getElementById('upload').value='';
+}
+
+async function renderGarage(){
+ const folderEl=document.getElementById('folders');
+ const fileEl=document.getElementById('files');
+ const current=folders.find(f=>f.id===currentFolder);
+ document.getElementById('folderPath').textContent=
+  current?current.name:'Все материалы';
+ folderEl.innerHTML='';
+ if(currentFolder){
+  const back=document.createElement('button');
+  back.className='secondary';
+  back.textContent='← Назад';
+  back.onclick=goBack;
+  folderEl.append(back);
+ }
+ folders.filter(f=>f.parent===currentFolder).forEach(f=>{
+  const el=document.createElement('div');
+  el.className='card folder';
+  el.innerHTML='📁 '+escapeHTML(f.name);
+  el.onclick=()=>openFolder(f.id);
+  folderEl.append(el);
+ });
+ fileEl.innerHTML='';
+ const items=records.filter(r=>r.folder===currentFolder);
+ for(const r of items){
+  const el=document.createElement('div');
+  el.className='card file';
+  const blob=await getBlob(r.id);
+  const url=blob?URL.createObjectURL(blob):'';
+  const media=r.type.startsWith('video/')
+   ?`<video src="${url}"></video>`
+   :`<img src="${url}" alt="">`;
+  el.innerHTML=`
+   ${media}
+   <div class="file-info">
+    <strong>${escapeHTML(r.name)}</strong>
+    <span class="muted">${r.favorite?'⭐ Избранное':''}</span>
+   </div>
+   <button class="secondary" data-action="favorite">${r.favorite?'★':'☆'}</button>
+   <button class="secondary" data-action="more">⋮</button>`;
+  el.querySelector('[data-action="favorite"]').onclick=()=>{
+   r.favorite=!r.favorite;save();renderGarage();
+  };
+  el.querySelector('[data-action="more"]').onclick=()=>fileMenu(r);
+  el.querySelector('img,video').onclick=()=>openViewer(url,r.type);
+  fileEl.append(el);
+ }
+}
+
+function fileMenu(r){
+ const action=prompt('1 — Переименовать\\n2 — Переместить\\n3 — Удалить');
+ if(action==='1'){
+  const name=prompt('Новое название:',r.name);
+  if(name){r.name=name;save();renderGarage()}
+ }
+ if(action==='2'){
+  const list=folders.map((f,i)=>`${i+1}. ${f.name}`).join('\\n');
+  const n=prompt('Номер папки:\\n0 — Главная\\n'+list);
+  if(n!==null){
+   const index=Number(n)-1;
+   r.folder=n==='0'?null:folders[index]?.id??r.folder;
+   save();renderGarage();
+  }
+ }
+ if(action==='3'&&confirm('Удалить файл?')){
+  records=records.filter(x=>x.id!==r.id);
+  deleteBlob(r.id);save();renderGarage();
+ }
+}
+
+function openViewer(url,type){
+ const content=document.getElementById('viewerContent');
+ content.innerHTML='';
+ const el=document.createElement(type.startsWith('video/')?'video':'img');
+ el.src=url;
+ if(type.startsWith('video/'))el.controls=true;
+ content.append(el);
+ document.getElementById('viewer').classList.remove('hidden');
+}
+
+function closeViewer(){
+ document.getElementById('viewer').classList.add('hidden');
+ document.getElementById('viewerContent').innerHTML='';
+}
+
+function renderFavorites(){
+ const el=document.getElementById('favoriteFiles');
+ el.innerHTML='';
+ records.filter(r=>r.favorite).forEach(r=>{
+  const card=document.createElement('div');
+  card.className='card';
+  card.textContent='⭐ '+r.name;
+  el.append(card);
+ });
+ if(!el.children.length)el.textContent='Пока ничего нет.';
+}
+
+function carSearch(){
+ const q=document.getElementById('carSearch').value.trim();
+ if(!q)return alert('Введи модель автомобиля.');
+ const el=document.getElementById('carLinks');
+ el.innerHTML='';
+ const searches=[
+  ['Изображения',`https://www.google.com/search?tbm=isch&q=${encodeURIComponent(q)}`],
+  ['Характеристики',`https://www.google.com/search?q=${encodeURIComponent(q+' specifications')}`],
+  ['Видео',`https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`]
+ ];
+ searches.forEach(([name,url])=>{
+  const a=document.createElement('a');
+  a.href=url;a.target='_blank';a.rel='noopener';
+  a.textContent='↗ '+name;
+  a.style.display='block';a.style.padding='12px';
+  el.append(a);
+ });
+}
+
+function webSearch(type){
+ const q=document.getElementById('webQuery').value.trim();
+ if(!q)return alert('Напиши, что искать.');
+ const url=type==='images'
+  ?`https://www.google.com/search?tbm=isch&q=${encodeURIComponent(q)}`
+  :`https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`;
+ const el=document.getElementById('webResults');
+ el.classList.remove('hidden');
+ el.innerHTML='';
+ const a=document.createElement('a');
+ a.href=url;a.target='_blank';a.rel='noopener';
+ a.textContent=type==='images'?'Открыть результаты фотографий':'Открыть результаты видео';
+ el.append(a);
+}
+
+async function askAI(){
+ const car=document.getElementById('aiCar').value.trim();
+ if(!car)return alert('Введи автомобиль.');
+ const box=document.getElementById('aiResult');
+ const output=document.getElementById('aiText');
+ box.classList.remove('hidden');
+ output.textContent='Подключение к AI...';
+ try{
+  const response=await fetch('/api/car-info',{
+   method:'POST',
+   headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({car})
+  });
+  if(!response.ok)throw Error('Сервер не подключён.');
+  const data=await response.json();
+  output.textContent=data.answer||'Нет ответа от сервера.';
+ }catch(e){
+  output.textContent=
+   'AI пока не подключён. Для работы этой функции нужен сервер с AI API.\\n\\n'+
+   'Запрос автомобиля: '+car+'\\n\\n'+
+   'Пока можно воспользоваться поиском характеристик через раздел «Поиск автомобилей».';
+ }
+}
+
+function toggleTheme(){
+ document.body.classList.toggle('light');
+ localStorage.setItem('amblera_theme',
+  document.body.classList.contains('light')?'light':'dark');
+}
+
+function setLanguage(lang){
+ localStorage.setItem('amblera_language',lang);
+ alert('Язык сохранён. Полная локализация интерфейса будет следующим этапом.');
+}
+
+function exportData(){
+ const data=JSON.stringify({folders,records},null,2);
+ const blob=new Blob([data],{type:'application/json'});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement('a');
+ a.href=url;a.download='amblera-backup.json';a.click();
+ URL.revokeObjectURL(url);
+}
+
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({
+  '&':'&amp;','<':'&lt;','>':'&gt;',
+  '"':'&quot;',"'":'&#39;'
+ }[c]));
+}
+
+async function start(){
+ await initDB();
+ if(localStorage.getItem('amblera_theme')==='light')
+  document.body.classList.add('light');
+ document.getElementById('language').value=
+  localStorage.getItem('amblera_language')||'ru';
+ renderGarage();
+}
+start().catch(e=>alert('Ошибка базы данных: '+e.message));
+</script>
 </body>
 </html>
+
+
+    
