@@ -5,7 +5,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090b10">
+
 <title>JDM AMBLERA</title>
+
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icon.svg">
 
 <style>
 :root {
@@ -68,6 +73,9 @@ input:focus {border-color:var(--red)}
   letter-spacing:1px;
   margin-bottom:13px;
 }
+.row {display:flex;gap:8px;align-items:center}
+.row > * {min-width:0}
+.row input {flex:1}
 .hero {
   min-height:150px;
   padding:20px;
@@ -80,9 +88,6 @@ input:focus {border-color:var(--red)}
 }
 .hero b {font-size:25px}
 .muted {color:var(--muted);font-size:12px}
-.row {display:flex;gap:8px;align-items:center}
-.row > * {min-width:0}
-.row input {flex:1}
 .chips {display:flex;gap:8px;overflow-x:auto;margin:12px 0}
 .chip {white-space:nowrap;border:1px solid #303744}
 .active {background:var(--red)}
@@ -179,44 +184,28 @@ dialog input {margin:12px 0}
   <span class="muted">Your personal JDM universe.</span>
 </div>
 
-<!-- ПОИСК АВТОМОБИЛЕЙ -->
-
 <section class="card">
   <div class="title" data-t="cars">ПОИСК АВТОМОБИЛЕЙ</div>
-
   <input id="car" placeholder="Например: Toyota Supra MK4">
-
-  <input id="year" type="number" placeholder="Год выпуска (необязательно)"
-  style="margin-top:9px">
+  <input id="year" type="number" placeholder="Год выпуска (необязательно)" style="margin-top:9px">
 
   <div class="search-buttons">
-    <button class="primary" onclick="searchCar()"
-    data-t="findcar">Найти автомобиль</button>
+    <button class="primary" onclick="searchCar()" data-t="findcar">Найти автомобиль</button>
     <button onclick="clearCar()" data-t="clear">Очистить</button>
   </div>
 </section>
 
-<!-- ИНТЕРНЕТ ПОИСК -->
-
 <section class="card">
   <div class="title" data-t="internet">ИНТЕРНЕТ-ПОИСК AMBLERA</div>
-
   <input id="mediaSearch" placeholder="Название автомобиля или модели">
 
   <div class="search-buttons">
-    <button class="primary" onclick="searchMedia('images')"
-    data-t="photos">Поиск фотографий</button>
-
-    <button onclick="searchMedia('videos')"
-    data-t="videos">Поиск видео</button>
+    <button class="primary" onclick="searchMedia('images')" data-t="photos">Поиск фотографий</button>
+    <button onclick="searchMedia('videos')" data-t="videos">Поиск видео</button>
   </div>
 
-  <p class="muted" data-t="searchinfo">
-    Поиск открывает реальные результаты в интернете.
-  </p>
+  <p class="muted" data-t="searchinfo">Поиск открывает реальные результаты в интернете.</p>
 </section>
-
-<!-- ЛИЧНЫЙ ГАРАЖ -->
 
 <section class="card">
   <div class="row">
@@ -226,9 +215,7 @@ dialog input {margin:12px 0}
 
   <div class="chips" id="folders"></div>
 
-  <div class="row">
-    <div class="title" id="count">0 FILES</div>
-  </div>
+  <div class="title" id="count">0 FILES</div>
 
   <div class="chips">
     <button class="chip active" data-filter="all" data-t="all">Всё</button>
@@ -236,13 +223,14 @@ dialog input {margin:12px 0}
     <button class="chip" data-filter="video" data-t="videos">Видео</button>
   </div>
 
-  <div id="items"></div>
+  <button class="primary" id="add" style="width:100%" data-t="add">＋ ДОБАВИТЬ МЕДИА</button>
+
+  <div id="items" style="margin-top:12px"></div>
 </section>
 
 <p class="muted">
   AMBLERA LOCAL STORAGE — файлы хранятся в данных браузера.
   Очистка данных браузера может удалить их.
-  Делай резервные копии важных файлов.
 </p>
 
 </main>
@@ -299,8 +287,7 @@ emptyinfo:'Добавь фотографии или видео.',
 folderplaceholder:'Название папки',
 carplaceholder:'Например: Toyota Supra MK4',
 yearplaceholder:'Год выпуска (необязательно)',
-mediaplaceholder:'Название автомобиля или модели',
-status:'МЕДИА ДОБАВЛЕНО'
+mediaplaceholder:'Название автомобиля или модели'
 },
 en:{
 cars:'CAR SEARCH',
@@ -323,8 +310,7 @@ emptyinfo:'Add photos or videos.',
 folderplaceholder:'Folder name',
 carplaceholder:'Example: Toyota Supra MK4',
 yearplaceholder:'Production year (optional)',
-mediaplaceholder:'Car name or model',
-status:'MEDIA ADDED'
+mediaplaceholder:'Car name or model'
 }
 };
 
@@ -334,7 +320,7 @@ function translate(){
 
   document.querySelectorAll('[data-t]').forEach(el=>{
     const key=el.dataset.t;
-    if(words[lang][key]) el.textContent=words[lang][key];
+    if(words[lang][key])el.textContent=words[lang][key];
   });
 
   $('car').placeholder=words[lang].carplaceholder;
@@ -348,13 +334,10 @@ $('language').onchange=translate;
 function searchCar(){
   let name=$('car').value.trim();
   let year=$('year').value.trim();
-
   if(!name)return;
 
-  let query=name+(year?' '+year:'');
-
   window.open(
-    'https://www.google.com/search?q='+encodeURIComponent(query),
+    'https://www.google.com/search?q='+encodeURIComponent(name+' '+year),
     '_blank'
   );
 }
@@ -365,25 +348,12 @@ function clearCar(){
 }
 
 function searchMedia(type){
-  let query=$('mediaSearch').value.trim();
-
-  if(!query){
-    query=$('car').value.trim();
-  }
-
+  let query=$('mediaSearch').value.trim()||$('car').value.trim();
   if(!query)return;
 
-  let url='';
-
-  if(type==='images'){
-    url='https://www.bing.com/images/search?q='
-      +encodeURIComponent(query);
-  }
-
-  if(type==='videos'){
-    url='https://www.youtube.com/results?search_query='
-      +encodeURIComponent(query);
-  }
+  let url=type==='images'
+    ?'https://www.bing.com/images/search?q='+encodeURIComponent(query)
+    :'https://www.youtube.com/results?search_query='+encodeURIComponent(query);
 
   window.open(url,'_blank');
 }
@@ -404,13 +374,8 @@ async function init(){
     let r=indexedDB.open(DB,1);
 
     r.onupgradeneeded=()=>{
-      r.result.createObjectStore(MEDIA,{
-        keyPath:'id',
-        autoIncrement:true
-      });
-      r.result.createObjectStore(META,{
-        keyPath:'key'
-      });
+      r.result.createObjectStore(MEDIA,{keyPath:'id',autoIncrement:true});
+      r.result.createObjectStore(META,{keyPath:'key'});
     };
 
     r.onsuccess=()=>ok(r.result);
@@ -419,7 +384,6 @@ async function init(){
 
   let saved=await req(store(META).get('folders'));
   if(saved)folders=saved.value;
-
   render();
 }
 
@@ -431,20 +395,14 @@ async function render(){
     let b=document.createElement('button');
     b.className='chip '+(folder===n?'active':'');
     b.textContent=n;
-
-    b.onclick=()=>{
-      folder=n;
-      render();
-    };
-
+    b.onclick=()=>{folder=n;render()};
     fr.append(b);
   });
 
   let all=await req(store(MEDIA).getAll());
 
   let files=all.filter(x=>
-    x.folder===folder &&
-    (filter==='all'||x.type===filter)
+    x.folder===folder&&(filter==='all'||x.type===filter)
   );
 
   $('count').textContent=files.length+' FILES';
@@ -528,7 +486,6 @@ $('newFolder').onclick=()=>$('dlg').showModal();
 
 $('create').onclick=async e=>{
   e.preventDefault();
-
   let n=$('folderName').value.trim();
 
   if(n&&!folders.includes(n)){
@@ -550,8 +507,7 @@ $('add').onclick=()=>$('picker').click();
 
 $('picker').onchange=async e=>{
   for(let f of e.target.files){
-    if(!f.type.startsWith('image/') &&
-       !f.type.startsWith('video/'))continue;
+    if(!f.type.startsWith('image/')&&!f.type.startsWith('video/'))continue;
 
     await req(store(MEDIA,'readwrite').add({
       name:f.name,
@@ -579,10 +535,20 @@ document.querySelectorAll('[data-filter]').forEach(b=>{
 });
 
 translate();
+
 init().catch(err=>{
   console.error(err);
   alert('Ошибка запуска хранилища. Попробуй открыть сайт в другом браузере.');
 });
+
+// Регистрация PWA Service Worker
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>{
+    navigator.serviceWorker.register('./service-worker.js')
+      .then(()=>console.log('AMBLERA PWA READY'))
+      .catch(error=>console.error('PWA ERROR:',error));
+  });
+}
 </script>
 
 </body>
