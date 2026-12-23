@@ -1,209 +1,253 @@
 
 
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080808">
+<meta name="theme-color" content="#090909">
 <title>AMBLERA</title>
 
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;background:#080808;color:white;
+ margin:0;background:#090909;color:#f5f5f5;
  font-family:Arial,sans-serif;
+ padding-bottom:85px;
 }
 header{
- padding:22px;text-align:center;
- border-bottom:1px solid #292929;
+ padding:22px 20px;
+ display:flex;justify-content:space-between;
+ align-items:center;border-bottom:1px solid #252525;
+ position:sticky;top:0;background:#090909;z-index:5;
 }
-.logo{font-size:30px;font-weight:900;letter-spacing:5px}
-.subtitle{color:#888;font-size:11px;letter-spacing:3px}
-nav{
- display:flex;overflow-x:auto;gap:8px;
- padding:12px;background:#111;
+.logo{font-size:27px;font-weight:900;letter-spacing:5px}
+.logo span{color:#e33131}
+.small{color:#777;font-size:10px;letter-spacing:2px}
+main{max-width:760px;margin:auto;padding:17px}
+.page{display:none;animation:show .3s ease}
+.page.active{display:block}
+@keyframes show{
+ from{opacity:0;transform:translateY(8px)}
+ to{opacity:1;transform:translateY(0)}
 }
-button{
- background:#202020;color:white;border:1px solid #333;
- padding:12px 16px;border-radius:9px;
- cursor:pointer;font-weight:bold;
+.hero{
+ min-height:270px;border-radius:17px;
+ padding:25px;display:flex;flex-direction:column;
+ justify-content:end;overflow:hidden;
+ background:linear-gradient(0deg,#080808 0%,#08080899 50%,transparent),
+ url('https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=1000') center/cover;
+ border:1px solid #292929;
 }
-button:active{background:#555}
-nav button.active{background:white;color:black}
-main{padding:18px;max-width:750px;margin:auto}
-section{display:none}
-section.active{display:block}
-h2{font-size:23px}
+.hero h1{font-size:35px;margin:0}
+.red{color:#e33131}
+.hero p{color:#ccc}
+h2{font-size:24px;margin-top:27px}
 p{color:#aaa;line-height:1.6}
+.card{
+ background:#151515;border:1px solid #292929;
+ border-radius:14px;padding:17px;margin:13px 0;
+}
+.card h3{margin-top:0}
+.grid{
+ display:grid;grid-template-columns:1fr 1fr;gap:12px;
+}
+.tile{
+ background:#151515;border:1px solid #292929;
+ border-radius:13px;padding:17px;cursor:pointer;
+}
+.tile strong{display:block;margin-bottom:8px}
+.tile span{font-size:12px;color:#888}
+button{
+ border:0;border-radius:9px;padding:13px;
+ background:#e33131;color:white;font-weight:bold;
+ cursor:pointer;
+}
 input,select{
  width:100%;padding:15px;margin:8px 0;
- background:#181818;border:1px solid #444;
- color:white;border-radius:9px;font-size:16px;
+ border:1px solid #393939;border-radius:9px;
+ background:#171717;color:white;font-size:15px;
 }
-.action{width:100%;margin-top:10px;background:white;color:black}
-.panel{
- background:#141414;border:1px solid #292929;
- border-radius:14px;padding:17px;margin:12px 0;
+.action{width:100%;margin-top:8px}
+nav{
+ position:fixed;bottom:0;left:0;right:0;
+ background:#101010;border-top:1px solid #292929;
+ display:flex;justify-content:space-around;
+ padding:10px 2px calc(10px + env(safe-area-inset-bottom));
+ z-index:10;
 }
-footer{text-align:center;color:#666;padding:30px;font-size:12px}
-a{color:white}
+nav button{
+ background:transparent;color:#888;
+ padding:8px 5px;font-size:11px;
+}
+nav button.active{color:#ff4545}
+nav button span{display:block;font-size:19px;margin-bottom:4px}
+a{color:#ff5555;text-decoration:none;font-weight:bold}
+.result{overflow-wrap:anywhere}
+footer{text-align:center;color:#555;padding:30px;font-size:11px}
 </style>
 </head>
 
 <body>
 
 <header>
-<div class="logo">AMBLERA</div>
-<div class="subtitle">JAPANESE AUTOMOTIVE CULTURE</div>
+ <div>
+  <div class="logo">AMB<span>L</span>ERA</div>
+  <div class="small">JAPANESE AUTOMOTIVE CULTURE</div>
+ </div>
+ <div class="red">●</div>
 </header>
-
-<nav>
-<button class="active" data-page="home">Главная</button>
-<button data-page="search">Поиск авто</button>
-<button data-page="info">AI CAR INFO</button>
-<button data-page="gallery">Галерея</button>
-<button data-page="video">Видео</button>
-<button data-page="settings">Настройки</button>
-</nav>
 
 <main>
 
-<section id="home" class="active">
-<h2>Добро пожаловать в AMBLERA</h2>
-<p>Твоя автомобильная энциклопедия в мире JDM и не только.</p>
-<div class="panel">
-<h3>AMBLERA</h3>
-<p>Поиск автомобилей, характеристики, фотографии и видео.</p>
-</div>
+<section class="page active" id="home">
+ <div class="hero">
+  <div class="small">WELCOME TO AMBLERA</div>
+  <h1>DRIVE YOUR <span class="red">CULTURE.</span></h1>
+  <p>Мир автомобилей начинается здесь.</p>
+ </div>
+
+ <h2>Исследуй AMBLERA</h2>
+ <div class="grid">
+  <div class="tile" onclick="go('search')">
+   <strong>🔎 Поиск авто</strong>
+   <span>Найди свою машину</span>
+  </div>
+  <div class="tile" onclick="go('ai')">
+   <strong>⚡ AI CAR INFO</strong>
+   <span>Информация об авто</span>
+  </div>
+  <div class="tile" onclick="go('gallery')">
+   <strong>📸 Галерея</strong>
+   <span>Автомобильные фото</span>
+  </div>
+  <div class="tile" onclick="go('video')">
+   <strong>▶ Видео</strong>
+   <span>Мир автомобильного видео</span>
+  </div>
+ </div>
+ <footer>AMBLERA © 2026</footer>
 </section>
 
-<section id="search">
-<h2>Поиск автомобилей</h2>
-<input id="carSearch" placeholder="Например: Toyota Chaser">
-<button class="action" onclick="searchCar()">Найти автомобиль</button>
-<div id="searchResult"></div>
+<section class="page" id="search">
+ <h2>ПОИСК АВТО</h2>
+ <p>Найди интересующий тебя автомобиль.</p>
+ <input id="searchInput" placeholder="Toyota Chaser, Nissan Silvia...">
+ <button class="action" onclick="searchCars()">НАЙТИ</button>
+ <div class="result" id="searchResult"></div>
 </section>
 
-<section id="info">
-<h2>AI CAR INFO</h2>
-<p>Информация об автомобилях.</p>
-<input id="carName" placeholder="Название автомобиля">
-<button class="action" onclick="getCarInfo()">Узнать информацию</button>
-<div id="carResult"></div>
+<section class="page" id="ai">
+ <h2>AI CAR INFO</h2>
+ <p>Информация и характеристики автомобилей.</p>
+ <div class="card">
+  <div class="small">CAR DATABASE SEARCH</div>
+  <input id="aiInput" placeholder="Например: Toyota Mark II JZX100">
+  <button class="action" onclick="aiSearch()">ПОЛУЧИТЬ ИНФОРМАЦИЮ</button>
+ </div>
+ <div id="aiResult" class="result"></div>
+ <p class="small">Сейчас используется поиск внешних источников, а не подключённая нейросеть.</p>
 </section>
 
-<section id="gallery">
-<h2>Галерея</h2>
-<p>Фотографии автомобилей.</p>
-<input id="gallerySearch" placeholder="Например: Nissan Silvia S15">
-<button class="action" onclick="openGallery()">Искать фотографии</button>
-<div id="galleryResult"></div>
+<section class="page" id="gallery">
+ <h2>ГАЛЕРЕЯ</h2>
+ <p>Ищи фотографии автомобилей.</p>
+ <input id="galleryInput" placeholder="Название автомобиля">
+ <button class="action" onclick="gallerySearch()">ИСКАТЬ ФОТО</button>
+ <div id="galleryResult" class="result"></div>
 </section>
 
-<section id="video">
-<h2>Видео</h2>
-<p>Поиск автомобильных видеороликов.</p>
-<input id="videoSearch" placeholder="Например: JDM builds">
-<button class="action" onclick="openVideo()">Искать видео</button>
-<div id="videoResult"></div>
+<section class="page" id="video">
+ <h2>ВИДЕО</h2>
+ <p>Автомобильные обзоры, сборки и JDM-культура.</p>
+ <input id="videoInput" placeholder="Например: JDM Laurel C35">
+ <button class="action" onclick="videoSearch()">ИСКАТЬ ВИДЕО</button>
+ <div id="videoResult" class="result"></div>
 </section>
 
-<section id="settings">
-<h2>Настройки</h2>
-<div class="panel">
-<p>Язык приложения</p>
-<select id="language" onchange="changeLanguage()">
-<option value="ru">Русский</option>
-<option value="en">English</option>
-</select>
-</div>
-<div class="panel">
-<p>AMBLERA © 2026</p>
-<p>Automotive culture project.</p>
-</div>
+<section class="page" id="settings">
+ <h2>НАСТРОЙКИ</h2>
+ <div class="card">
+  <h3>Язык</h3>
+  <select id="lang" onchange="setLanguage()">
+   <option value="ru">Русский</option>
+   <option value="en">English</option>
+  </select>
+  <p id="langStatus">Выбран русский язык.</p>
+ </div>
+ <div class="card">
+  <h3>О проекте</h3>
+  <p>AMBLERA — автомобильный проект, посвящённый JDM и автомобильной культуре.</p>
+  <p>Версия 2.0</p>
+ </div>
 </section>
 
 </main>
 
-<footer>AMBLERA • DRIVE YOUR CULTURE</footer>
+<nav>
+ <button class="active" data-page="home"><span>⌂</span>Главная</button>
+ <button data-page="search"><span>⌕</span>Поиск</button>
+ <button data-page="ai"><span>⚡</span>AI INFO</button>
+ <button data-page="gallery"><span>▧</span>Фото</button>
+ <button data-page="settings"><span>⚙</span>Ещё</button>
+</nav>
 
 <script>
-const pages=document.querySelectorAll('main section');
-const navButtons=document.querySelectorAll('nav button');
-
-navButtons.forEach(button=>{
- button.addEventListener('click',()=>{
-  pages.forEach(page=>page.classList.remove('active'));
-  navButtons.forEach(b=>b.classList.remove('active'));
-
-  document.getElementById(button.dataset.page)
-   .classList.add('active');
-
-  button.classList.add('active');
-  window.scrollTo(0,0);
+function go(id){
+ document.querySelectorAll('.page').forEach(p=>{
+  p.classList.remove('active');
  });
+ document.getElementById(id).classList.add('active');
+
+ document.querySelectorAll('nav button').forEach(b=>{
+  b.classList.toggle('active',b.dataset.page===id);
+ });
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+
+document.querySelectorAll('nav button').forEach(b=>{
+ b.addEventListener('click',()=>go(b.dataset.page));
 });
 
-function searchCar(){
- const value=document.getElementById('carSearch').value.trim();
- const result=document.getElementById('searchResult');
-
- if(!value){
-  result.innerHTML='<p>Введите название автомобиля.</p>';
-  return;
- }
-
- result.innerHTML='<div class="panel"><h3>'+escapeHTML(value)+'</h3><p>Результаты интернет-поиска:</p><a target="_blank" rel="noopener" href="https://www.google.com/search?q='+encodeURIComponent(value+' car')+'">Открыть поиск автомобилей ↗</a></div>';
+function safe(v){
+ return v.replace(/[&<>"']/g,c=>({
+ '&':'&amp;','<':'&lt;','>':'&gt;',
+ '"':'&quot;',"'":'&#39;'
+ })[c]);
 }
 
-function getCarInfo(){
- const value=document.getElementById('carName').value.trim();
- const result=document.getElementById('carResult');
-
- if(!value){
-  result.innerHTML='<p>Введите название автомобиля.</p>';
-  return;
- }
-
- result.innerHTML='<div class="panel"><h3>'+escapeHTML(value)+'</h3><p>AI CAR INFO пока работает в режиме интернет-поиска.</p><a target="_blank" rel="noopener" href="https://www.google.com/search?q='+encodeURIComponent(value+' specifications engine power')+'">Найти характеристики ↗</a></div>';
+function searchCars(){
+ let v=document.getElementById('searchInput').value.trim();
+ let r=document.getElementById('searchResult');
+ if(!v){r.innerHTML='<p>Введи название автомобиля.</p>';return;}
+ r.innerHTML='<div class="card"><h3>'+safe(v)+'</h3><a target="_blank" rel="noopener" href="https://www.google.com/search?q='+encodeURIComponent(v+' автомобиль характеристики')+'">Найти информацию ↗</a><p><a target="_blank" rel="noopener" href="https://www.google.com/search?tbm=isch&q='+encodeURIComponent(v)+'">Фотографии ↗</a></p></div>';
 }
 
-function openGallery(){
- const value=document.getElementById('gallerySearch').value.trim();
- const result=document.getElementById('galleryResult');
-
- if(!value){
-  result.innerHTML='<p>Введите название автомобиля.</p>';
-  return;
- }
-
- result.innerHTML='<div class="panel"><a target="_blank" rel="noopener" href="https://www.google.com/search?tbm=isch&q='+encodeURIComponent(value)+'">Открыть фотографии ↗</a></div>';
+function aiSearch(){
+ let v=document.getElementById('aiInput').value.trim();
+ let r=document.getElementById('aiResult');
+ if(!v){r.innerHTML='<p>Введи модель автомобиля.</p>';return;}
+ r.innerHTML='<div class="card"><h3>'+safe(v)+'</h3><p>Поиск технических характеристик и информации:</p><a target="_blank" rel="noopener" href="https://www.google.com/search?q='+encodeURIComponent(v+' specs engine power dimensions')+'">Характеристики ↗</a><p><a target="_blank" rel="noopener" href="https://www.google.com/search?q='+encodeURIComponent(v+' history generations')+'">История модели ↗</a></p></div>';
 }
 
-function openVideo(){
- const value=document.getElementById('videoSearch').value.trim();
- const result=document.getElementById('videoResult');
-
- if(!value){
-  result.innerHTML='<p>Введите запрос.</p>';
-  return;
- }
-
- result.innerHTML='<div class="panel"><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query='+encodeURIComponent(value)+'">Открыть видео на YouTube ↗</a></div>';
+function gallerySearch(){
+ let v=document.getElementById('galleryInput').value.trim();
+ let r=document.getElementById('galleryResult');
+ if(!v){r.innerHTML='<p>Введи название автомобиля.</p>';return;}
+ r.innerHTML='<div class="card"><a target="_blank" rel="noopener" href="https://www.google.com/search?tbm=isch&q='+encodeURIComponent(v)+'">Открыть фотографии '+safe(v)+' ↗</a></div>';
 }
 
-function escapeHTML(value){
- return value.replace(/[&<>"']/g,char=>({
-  '&':'&amp;','<':'&lt;','>':'&gt;',
-  '"':'&quot;',"'":'&#39;'
- })[char]);
+function videoSearch(){
+ let v=document.getElementById('videoInput').value.trim();
+ let r=document.getElementById('videoResult');
+ if(!v){r.innerHTML='<p>Введи запрос.</p>';return;}
+ r.innerHTML='<div class="card"><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query='+encodeURIComponent(v)+'">Смотреть видео ↗</a></div>';
 }
 
-function changeLanguage(){
- const language=document.getElementById('language').value;
- alert(language==='en'?'English language selected. Full translation is coming soon.':'Русский язык выбран.');
+function setLanguage(){
+ let v=document.getElementById('lang').value;
+ document.getElementById('langStatus').textContent=
+ v==='ru'?'Выбран русский язык.':'English selected. Full translation is coming soon.';
 }
 </script>
 
